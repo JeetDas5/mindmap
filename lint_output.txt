@@ -1,0 +1,77 @@
+
+> mindmap@0.0.0 lint
+> eslint .
+
+
+C:\Users\KIIT0001\OneDrive\Desktop\Code Playground\Internshala\mindmap\mindmap\src\components\ContextMenu.jsx
+  1:17  error  'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  1:28  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u   no-unused-vars
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+
+C:\Users\KIIT0001\OneDrive\Desktop\Code Playground\Internshala\mindmap\mindmap\src\components\Sidebar.jsx
+   2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+   4:10  error  'cn' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      no-unused-vars
+  12:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  10 |   useEffect(() => {
+  11 |     if (node) {
+> 12 |       setLabel(node.data("label") || "");
+     |       ^^^^^^^^ Avoid calling setState() directly within an effect
+  13 |       setDescription(node.data("description") || "");
+  14 |     }
+  15 |   }, [node]);  react-hooks/set-state-in-effect
+
+C:\Users\KIIT0001\OneDrive\Desktop\Code Playground\Internshala\mindmap\mindmap\src\components\Toolbar.jsx
+  12:10  error  'cn' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\KIIT0001\OneDrive\Desktop\Code Playground\Internshala\mindmap\mindmap\src\context\ThemeContext.jsx
+  34:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\KIIT0001\OneDrive\Desktop\Code Playground\Internshala\mindmap\mindmap\src\hooks\useCytoscape.js
+  87:10  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  85 |   }, []);
+  86 |
+> 87 |   return {
+     |          ^
+> 88 |     containerRef,
+     | ^^^^^^^^^^^^^^^^^
+> 89 |     cy: cyRef.current,
+     | ^^^^^^^^^^^^^^^^^
+> 90 |     fit,
+     | ^^^^^^^^^^^^^^^^^
+> 91 |     getPng,
+     | ^^^^^^^^^^^^^^^^^
+> 92 |     addNode,
+     | ^^^^^^^^^^^^^^^^^
+> 93 |     addEdge,
+     | ^^^^^^^^^^^^^^^^^
+> 94 |   };
+     | ^^^^ Cannot access ref value during render
+  95 | }
+  96 |  react-hooks/refs
+  89:9   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  87 |   return {
+  88 |     containerRef,
+> 89 |     cy: cyRef.current,
+     |         ^^^^^^^^^^^^^ Cannot access ref value during render
+  90 |     fit,
+  91 |     getPng,
+  92 |     addNode,                                                                                                                                                                                                                                 react-hooks/refs
+
+C:\Users\KIIT0001\OneDrive\Desktop\Code Playground\Internshala\mindmap\mindmap\src\hooks\usePersistence.js
+  1:20  error  'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+Γ£û 11 problems (11 errors, 0 warnings)
+
